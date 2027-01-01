@@ -6,32 +6,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#070a12" />
-  <title>Cowbo</title>
+  <title>Cobo</title>
   <style>
     :root {
       --bg: #070a12;
       --rail-w: 72px;
-      --glass: rgba(255, 255, 255, 0.07);
-      --border: rgba(255, 255, 255, 0.15);
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
       --text: #f5f8fc;
-      --muted: rgba(245, 248, 252, 0.64);
-      --accent: #7aa7ff;
+      --muted: rgba(245, 248, 252, 0.65);
+      --accent-1: #4f7cff;
+      --accent-2: #a855f7;
+      --accent-3: #22d3ee;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; }
-    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; background: var(--bg); color: var(--text); }
+    html, body { width: 100%; min-height: 100vh; overflow-x: hidden; background: var(--bg); color: var(--text); touch-action: pan-y; }
 
-    .bg-anim { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(circle at 50% 18%, #131f3d 0%, #070a12 72%); }
-    .orb { position: absolute; border-radius: 999px; filter: blur(72px); opacity: 0.5; animation: drift 14s ease-in-out infinite alternate; }
-    .orb-1 { width: 320px; height: 320px; top: -70px; left: -60px; background: #4f7cff; }
-    .orb-2 { width: 290px; height: 290px; bottom: 8%; right: -70px; background: #9b6bff; animation-delay: -5s; }
-    .orb-3 { width: 220px; height: 220px; top: 46%; left: 34%; background: #2dd4bf; opacity: 0.24; animation-delay: -9s; }
+    .bg-anim { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: radial-gradient(circle at 45% 16%, #172347 0%, #070a12 72%); }
+    .orb { position: absolute; border-radius: 999px; filter: blur(74px); opacity: 0.55; animation: drift 14s ease-in-out infinite alternate; }
+    .orb-1 { width: 330px; height: 330px; top: -80px; left: -60px; background: var(--accent-1); }
+    .orb-2 { width: 300px; height: 300px; bottom: 8%; right: -70px; background: var(--accent-2); animation-delay: -5s; }
+    .orb-3 { width: 230px; height: 230px; top: 48%; left: 30%; background: var(--accent-3); opacity: 0.28; animation-delay: -9s; }
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(24px, -20px) scale(1.06); }
-      100% { transform: translate(-16px, 22px) scale(0.96); }
+      50% { transform: translate(24px, -22px) scale(1.07); }
+      100% { transform: translate(-18px, 20px) scale(0.96); }
     }
 
     .shell { position: relative; z-index: 1; display: flex; min-height: 100vh; width: 100%; }
@@ -40,59 +42,61 @@
       position: fixed; top: 0; left: 0; bottom: 0; width: var(--rail-w);
       padding: calc(12px + var(--safe-top)) 6px calc(12px + var(--safe-bottom));
       display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      background: rgba(8, 12, 22, 0.78); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      background: rgba(8, 12, 22, 0.82); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       border-right: 1px solid var(--border); z-index: 30;
     }
-    .rail-brand { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 17px; background: rgba(255,255,255,0.12); border: 1px solid var(--border); }
+    .rail-brand { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 17px; background: linear-gradient(135deg, rgba(79,124,255,0.35), rgba(168,85,247,0.35)); border: 1px solid var(--border); }
     .rail-nav { display: flex; flex-direction: column; gap: 4px; width: 100%; overflow-y: auto; scrollbar-width: none; }
     .rail-nav::-webkit-scrollbar { display: none; }
     .rail-btn { width: 100%; padding: 8px 2px; border-radius: 12px; border: none; background: transparent; color: var(--muted); font-size: 9.5px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .rail-btn.active { background: #f5f8fc; color: #070a12; }
+    .rail-btn.active { background: linear-gradient(135deg, #f5f8fc, #dbeafe); color: #070a12; }
     .rail-plus { width: 44px; height: 44px; border-radius: 15px; border: 1px solid var(--border); background: rgba(255,255,255,0.12); color: var(--text); font-size: 22px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-    .rail-plus.unlocked { background: #7aa7ff; color: #070a12; border-color: transparent; }
+    .rail-plus.unlocked { background: linear-gradient(135deg, var(--accent-1), var(--accent-3)); color: #070a12; border-color: transparent; }
 
-    .main { margin-left: var(--rail-w); width: calc(100% - var(--rail-w)); padding: calc(12px + var(--safe-top)) 12px calc(36px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 10px; }
+    .main { margin-left: var(--rail-w); width: calc(100% - var(--rail-w)); padding: calc(12px + var(--safe-top)) 12px calc(40px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 10px; }
     .header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .header-row h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .header-row h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, #ffffff, #93c5fd, #d8b4fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .header-row span { font-size: 11px; color: var(--muted); }
 
-    .search { width: 100%; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 14px; outline: none; }
-
-    .pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--muted); font-size: 11.5px; white-space: nowrap; cursor: pointer; }
-    .pill.active { background: #f5f8fc; color: #070a12; font-weight: 700; border-color: transparent; }
+    .search { width: 100%; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--border); background: rgba(0,0,0,0.36); color: var(--text); font-size: 14px; outline: none; }
 
     .view { display: none; flex-direction: column; gap: 10px; }
     .view.active { display: flex; }
 
     .card { border-radius: 18px; overflow: hidden; background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border); }
-    .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: rgba(255,255,255,0.04); }
-    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .combo-banner { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block; background: rgba(255,255,255,0.04); }
+    .combo-pfp-wrap { padding: 0 12px; margin-top: -34px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .combo-pfp { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 3px solid #070a12; background: rgba(255,255,255,0.08); }
+    .single-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: rgba(255,255,255,0.04); }
+
+    .card-body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
     .pad { padding: 13px; display: flex; flex-direction: column; gap: 8px; }
     .meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .title { font-size: 14px; font-weight: 700; word-break: break-word; }
-    .sub { font-size: 12px; color: var(--muted); line-height: 1.4; word-break: break-word; }
-    .chip { font-size: 10px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.1); color: var(--muted); white-space: nowrap; }
+    .sub { font-size: 12px; color: var(--muted); line-height: 1.45; word-break: break-word; }
+    .chip { font-size: 10px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(79,124,255,0.22); border: 1px solid rgba(147,197,253,0.35); color: #e0f2fe; white-space: nowrap; }
 
     .reacts { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .r-btn { padding: 5px 8px; border-radius: 9px; border: 1px solid var(--border); background: rgba(0,0,0,0.3); color: var(--text); font-size: 11.5px; cursor: pointer; }
-    .r-btn.active { background: rgba(122,167,255,0.34); border-color: #7aa7ff; }
-    .drawer { display: none; flex-wrap: wrap; gap: 5px; padding: 7px; border-radius: 11px; background: rgba(0,0,0,0.35); }
+    .r-btn { padding: 5px 8px; border-radius: 9px; border: 1px solid var(--border); background: rgba(0,0,0,0.32); color: var(--text); font-size: 11.5px; cursor: pointer; }
+    .r-btn.active { background: rgba(168,85,247,0.38); border-color: #d8b4fe; }
+    .drawer { display: none; flex-wrap: wrap; gap: 5px; padding: 7px; border-radius: 11px; background: rgba(0,0,0,0.36); }
     .drawer.open { display: flex; }
     .emo { border: none; background: rgba(255,255,255,0.1); color: var(--text); border-radius: 8px; padding: 5px 8px; font-size: 14px; cursor: pointer; }
 
-    .btn { padding: 9px 12px; border-radius: 11px; border: none; background: #f5f8fc; color: #070a12; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { padding: 9px 12px; border-radius: 11px; border: none; background: linear-gradient(135deg, #f5f8fc, #bfdbfe); color: #070a12; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-ghost { background: rgba(255,255,255,0.1); color: var(--text); border: 1px solid var(--border); }
 
     .symbol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .sym-card { padding: 12px 8px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; }
+    .sym-card { padding: 12px 8px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
     .sym-glyph { font-size: 20px; }
 
-    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.74); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 14px; }
     .backdrop.open { display: flex; }
     .modal { width: 100%; max-width: 420px; border-radius: 22px; padding: 16px; background: #0d1322; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 9px; max-height: 88vh; overflow-y: auto; }
     input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 14px; outline: none; }
+    .file-label { font-size: 12px; color: var(--muted); }
 
     .toast { position: fixed; top: calc(14px + var(--safe-top)); right: 14px; z-index: 90; padding: 9px 14px; border-radius: 999px; background: #f5f8fc; color: #070a12; font-size: 12px; font-weight: 700; opacity: 0; transform: translateY(-20px); transition: 0.2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -102,45 +106,35 @@
 <body>
   <div class="bg-anim"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
 
-  <div class="shell">
+  <div class="shell" id="swipeShell">
     <aside class="left-rail">
       <div class="rail-brand">C</div>
       <nav class="rail-nav">
-        <button class="rail-btn active" data-view="drops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M21 15l-5-5L5 21"/></svg>Drops</button>
+        <button class="rail-btn active" data-view="drops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15l-5-5L5 21"/></svg>Drops</button>
         <button class="rail-btn" data-view="profiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profiles</button>
         <button class="rail-btn" data-view="bios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Bios</button>
         <button class="rail-btn" data-view="names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Names</button>
         <button class="rail-btn" data-view="tags"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>Tags</button>
         <button class="rail-btn" data-view="symbols"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>Symbols</button>
         <button class="rail-btn" data-view="discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Discord</button>
+        <button class="rail-btn" data-view="updates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>Updates</button>
+        <button class="rail-btn" data-view="matching"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="14" r="3"/></svg>Match</button>
         <button class="rail-btn" data-view="devs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Devs</button>
       </nav>
-      <button class="rail-plus" id="openStudioBtn" title="Upload (PIN 2027)">+</button>
+      <button class="rail-plus" id="openStudioBtn" title="Cobo Studio (2027)">+</button>
     </aside>
 
     <main class="main">
       <div class="header-row">
         <div>
-          <h1>Cowbo</h1>
-          <span id="modeLabel">PIN 2027 • Device-local saves</span>
+          <h1>Cobo</h1>
+          <span id="modeLabel">Checking sync...</span>
         </div>
-        <span class="chip" id="deviceChip">Mobile</span>
       </div>
 
-      <input class="search" id="searchInput" placeholder="Search drops, profiles, bios, names, tags, symbols..." />
+      <input class="search" id="searchInput" placeholder="Search Cobo..." />
 
-      <section class="view active" id="view-drops">
-        <div class="pills" id="filters">
-          <button class="pill active" data-filter="all">All</button>
-          <button class="pill" data-filter="banner">Banners</button>
-          <button class="pill" data-filter="pfp">PFPs</button>
-          <button class="pill" data-filter="iphone">iPhone</button>
-          <button class="pill" data-filter="samsung">Samsung</button>
-          <button class="pill" data-filter="logo">Logos</button>
-        </div>
-        <div id="dropsList" style="display:flex; flex-direction:column; gap:10px;"></div>
-      </section>
-
+      <section class="view active" id="view-drops"><div id="dropsList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
       <section class="view" id="view-profiles"><div id="profilesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
       <section class="view" id="view-bios"><div id="biosList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
       <section class="view" id="view-names"><div id="namesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
@@ -149,102 +143,105 @@
 
       <section class="view" id="view-discord">
         <div class="card pad">
-          <div class="title">Join the Cowbo Discord</div>
-          <p class="sub">Paste your real Discord invite link inside `DISCORD_INVITE` in `index.html` so members can join directly.</p>
-          <a class="btn" id="discordJoinBtn" href="https://discord.com" target="_blank">Open Discord Invite</a>
+          <div class="title">Cobo Discord Server</div>
+          <p class="sub">Join the official Cobo server for new drops, matching sets, and updates.</p>
+          <a class="btn" href="https://discord.gg/c6NabMM4w" target="_blank" rel="noopener noreferrer">Join Discord</a>
         </div>
       </section>
 
+      <section class="view" id="view-updates">
+        <div class="card pad">
+          <div class="meta">
+            <div class="title">Update Schedule</div>
+            <span class="chip">Every 2–3 Days</span>
+          </div>
+          <p class="sub" id="updateScheduleText">Next drop window: every 2–3 days. Tap + and enter PIN 2027 to post an update note.</p>
+        </div>
+        <div id="updatesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </section>
+
+      <section class="view" id="view-matching"><div id="matchingList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
+
       <section class="view" id="view-devs">
         <div class="card pad">
-          <div class="title">salaadohirsi37-cloud</div>
-          <p class="sub">Owner & developer of Cowbo. Upload PIN is 2027. Note: on static GitHub Pages, `+` uploads save on your device unless pushed to `index.html` or wired to a database.</p>
-          <a class="btn btn-ghost" href="https://github.com/salaadohirsi37-cloud/Cowbo-" target="_blank">GitHub Repo</a>
+          <div class="title">Cobo — salaadohirsi37-cloud</div>
+          <p class="sub">Owner & developer of Cobo. PIN: 2027.</p>
+          <a class="btn btn-ghost" href="https://github.com/salaadohirsi37-cloud/Cowbo-" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
         </div>
       </section>
     </main>
   </div>
 
+  <!-- Studio Modal (Files Only, PIN 2027) -->
   <div class="backdrop" id="studioModal">
     <div class="modal">
       <div class="meta">
-        <div class="title">Cowbo Upload Studio</div>
+        <div class="title">Cobo Studio</div>
         <button class="btn btn-ghost" id="closeStudioBtn">Close</button>
       </div>
 
       <div id="pinStep" style="display:flex; flex-direction:column; gap:8px;">
-        <p class="sub">Enter PIN `2027` to unlock uploads.</p>
+        <p class="sub">Enter PIN to unlock uploads & updates.</p>
         <input id="pinCode" type="password" inputmode="numeric" placeholder="Enter PIN" />
         <button class="btn" id="verifyPinBtn">Unlock</button>
       </div>
 
       <div id="uploadStep" style="display:none; flex-direction:column; gap:8px;">
         <select id="kindSelect">
-          <option value="drop">Drop (Banner / PFP / iPhone / Samsung / Logo)</option>
-          <option value="profile">Profile (Name + Handle + Bio)</option>
-          <option value="bio">Discord Bio</option>
-          <option value="name">Discord Name</option>
+          <option value="matching">Matching Banner + PFP</option>
+          <option value="drop">Single Image Drop</option>
+          <option value="update">Update Note (2–3 day cycle)</option>
+          <option value="profile">Profile</option>
+          <option value="bio">Bio</option>
+          <option value="name">Name</option>
           <option value="tag">Name Tag</option>
           <option value="symbol">Cute Symbol</option>
         </select>
-        <select id="typeSelect">
-          <option value="banner">Banner</option>
-          <option value="pfp">PFP</option>
-          <option value="iphone">iPhone</option>
-          <option value="samsung">Samsung</option>
-          <option value="logo">Logo</option>
-        </select>
+
         <input id="titleInput" placeholder="Title / label" />
-        <div id="mediaBox" style="display:flex; flex-direction:column; gap:8px;">
-          <input id="urlInput" placeholder="Image URL (optional)" />
-          <input id="fileInput" type="file" accept="image/*" />
+
+        <div id="matchFiles" style="display:flex; flex-direction:column; gap:6px;">
+          <span class="file-label">Top: Banner (from files)</span>
+          <input id="matchBannerFile" type="file" accept="image/*" />
+          <span class="file-label">Bottom: Matching PFP (from files)</span>
+          <input id="matchPfpFile" type="file" accept="image/*" />
         </div>
-        <textarea id="textInput" rows="2" style="display:none;" placeholder="Text, tag, bio, or symbol..."></textarea>
+
+        <div id="singleFileBox" style="display:none; flex-direction:column; gap:6px;">
+          <span class="file-label">Choose image (from files)</span>
+          <input id="singleFile" type="file" accept="image/*" />
+        </div>
+
+        <textarea id="textInput" rows="2" style="display:none;" placeholder="Update note or text..."></textarea>
+
         <button class="btn" id="publishBtn">Publish</button>
         <button class="btn btn-ghost" id="lockStudioBtn">Lock</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast">Done</div>
+  <div class="toast" id="toast">Published</div>
 
   <script>
     const STUDIO_PIN = "2027";
-    const DISCORD_INVITE = "https://discord.com";
+    const DISCORD_INVITE = "https://discord.gg/c6NabMM4w";
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+
+    const VIEW_ORDER = ["drops", "profiles", "bios", "names", "tags", "symbols", "discord", "updates", "matching", "devs"];
     const EMOJIS = ["❤", "🔥", "✦", "👑", "🧊", "⚡", "🖤", "✨", "💎", "🌙"];
+    const STORAGE_KEY = "cobo_public_v2";
+    const REACT_KEY = "cobo_reacts_v2";
 
-    const SEED = {
-      drops: [
-        { id: "d1", type: "banner", title: "Blue Glass Wave", url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=85" },
-        { id: "d2", type: "iphone", title: "iPhone Aurora", url: "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=1200&q=85" },
-        { id: "d3", type: "samsung", title: "Galaxy Glass", url: "https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&q=85" },
-        { id: "d4", type: "pfp", title: "Liquid Mist", url: "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&q=85" },
-        { id: "d5", type: "logo", title: "Chrome Orbit", url: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&q=85" }
-      ],
-      profiles: [{ id: "p1", title: "Cowbo Owner", text: "@salaadohirsi37-cloud • Discord curator" }],
-      bios: [{ id: "b1", title: "Minimal", text: "✦ quiet nights, loud aura." }],
-      names: [{ id: "n1", title: "Frost", text: "cowbo.frost" }],
-      tags: [{ id: "t1", title: "VIP", text: "『CB』" }, { id: "t2", title: "Aura", text: "✦ cowbo" }],
-      symbols: [
-        { id: "s1", title: "Star", text: "✦" }, { id: "s2", title: "Sparkle", text: "✧" }, { id: "s3", title: "Crown", text: "♛" },
-        { id: "s4", title: "Heart", text: "♡" }, { id: "s5", title: "Cross", text: "✞" }, { id: "s6", title: "Moon", text: "☾" }
-      ]
-    };
+    const globalEnabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
-    const load = (k, def) => JSON.parse(localStorage.getItem(k) || "null") || def;
-    let drops = load("cowbo_v4_drops", SEED.drops);
-    let profiles = load("cowbo_v4_profiles", SEED.profiles);
-    let bios = load("cowbo_v4_bios", SEED.bios);
-    let names = load("cowbo_v4_names", SEED.names);
-    let tags = load("cowbo_v4_tags", SEED.tags);
-    let symbols = load("cowbo_v4_symbols", SEED.symbols);
-    let reacts = load("cowbo_v4_reacts", {});
+    let items = [];
+    let reacts = {};
+    try { items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { items = []; }
+    try { reacts = JSON.parse(localStorage.getItem(REACT_KEY) || "{}"); } catch { reacts = {}; }
+
     let drawers = {};
-    let unlocked = false, view = "drops", filter = "all", query = "";
-
-    document.getElementById("discordJoinBtn").href = DISCORD_INVITE;
-    const ua = navigator.userAgent;
-    document.getElementById("deviceChip").textContent = /iPhone|iPad|iPod/i.test(ua) ? "iPhone" : /Android/i.test(ua) ? "Android" : "Mobile";
+    let unlocked = false, publishing = false, view = "drops", query = "";
 
     function toast(msg) {
       const t = document.getElementById("toast");
@@ -252,35 +249,83 @@
       setTimeout(() => t.classList.remove("show"), 1700);
     }
 
-    function saveAll() {
-      localStorage.setItem("cowbo_v4_drops", JSON.stringify(drops));
-      localStorage.setItem("cowbo_v4_profiles", JSON.stringify(profiles));
-      localStorage.setItem("cowbo_v4_bios", JSON.stringify(bios));
-      localStorage.setItem("cowbo_v4_names", JSON.stringify(names));
-      localStorage.setItem("cowbo_v4_tags", JSON.stringify(tags));
-      localStorage.setItem("cowbo_v4_symbols", JSON.stringify(symbols));
-      localStorage.setItem("cowbo_v4_reacts", JSON.stringify(reacts));
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        localStorage.setItem(REACT_KEY, JSON.stringify(reacts));
+      } catch {}
+    }
+
+    async function fetchRemoteItems() {
+      if (!globalEnabled) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/cobo_items?select=*&order=created_at.desc`, {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        items = rows.map(r => ({
+          id: r.id, kind: r.kind, title: r.title,
+          bannerUrl: r.banner_url, pfpUrl: r.pfp_url, text: r.text_val,
+          createdAt: r.created_at
+        }));
+        saveLocal();
+        render();
+      } catch {}
+    }
+
+    async function pushRemoteItem(entry) {
+      if (!globalEnabled) return true;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/cobo_items`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({
+            id: entry.id, kind: entry.kind, subtype: null,
+            title: entry.title, banner_url: entry.bannerUrl || null,
+            pfp_url: entry.pfpUrl || null, text_val: entry.text || null,
+            created_at: entry.createdAt
+          })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
     }
 
     function toggleReact(id, sym) {
       if (!reacts[id]) reacts[id] = {};
       reacts[id][sym] = !reacts[id][sym];
-      saveAll(); render();
+      saveLocal(); render();
     }
 
-    function toggleDrawer(id) { drawers[id] = !drawers[id]; renderDrops(); }
+    function toggleDrawer(id) { drawers[id] = !drawers[id]; render(); }
     function copyText(txt) { navigator.clipboard?.writeText(txt).catch(() => {}); toast("Copied"); }
 
-    async function saveToGallery(url, title) {
+    async function saveImage(url, title) {
       toast("Saving...");
-      const fileName = (title || "cowbo").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpg";
+      const fileName = (title || "cobo").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpg";
       try {
         const res = await fetch(url);
         const blob = await res.blob();
         const file = new File([blob], fileName, { type: blob.type || "image/jpeg" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; }
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName;
-        document.body.appendChild(a); a.click(); a.remove(); toast("Downloaded");
+        document.body.appendChild(a); a.click(); a.remove(); toast("Saved");
       } catch { window.open(url, "_blank"); }
     }
 
@@ -296,63 +341,108 @@
       `;
     }
 
-    function renderDrops() {
-      const list = drops.filter(d => (filter === "all" || d.type === filter) && (!query || d.title.toLowerCase().includes(query) || d.type.toLowerCase().includes(query)));
-      document.getElementById("dropsList").innerHTML = list.map(d => `
-        <article class="card">
-          <img src="${d.url}" alt="${d.title}" loading="lazy" />
-          <div class="card-body">
-            <div class="meta"><div class="title">${d.title}</div><span class="chip">${d.type}</span></div>
-            ${reactHtml(d.id)}
-            <button class="btn" onclick='saveToGallery(${JSON.stringify(d.url)}, ${JSON.stringify(d.title)})'>Save to Gallery</button>
-          </div>
-        </article>
-      `).join("") || `<div class="card pad"><p class="sub">No drops match.</p></div>`;
+    function matchesQuery(item) {
+      if (!query) return true;
+      return (item.title || "").toLowerCase().includes(query) || (item.text || "").toLowerCase().includes(query);
     }
 
-    function renderTextList(target, items) {
-      const list = items.filter(x => !query || x.title.toLowerCase().includes(query) || x.text.toLowerCase().includes(query));
-      document.getElementById(target).innerHTML = list.map(x => `
+    function renderMatching() {
+      const list = items.filter(i => i.kind === "matching" && matchesQuery(i));
+      document.getElementById("matchingList").innerHTML = list.map(i => `
+        <article class="card">
+          <img class="combo-banner" src="${i.bannerUrl}" alt="${i.title}" onerror="this.style.display='none'" />
+          <div class="combo-pfp-wrap">
+            <img class="combo-pfp" src="${i.pfpUrl}" alt="${i.title} PFP" onerror="this.style.display='none'" />
+            <div class="btn-row">
+              <button class="btn btn-ghost" onclick='saveImage(${JSON.stringify(i.bannerUrl)}, ${JSON.stringify(i.title + "-banner")})'>Banner</button>
+              <button class="btn" onclick='saveImage(${JSON.stringify(i.pfpUrl)}, ${JSON.stringify(i.title + "-pfp")})'>PFP</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta"><div class="title">${i.title}</div><span class="chip">Match</span></div>
+            ${reactHtml(i.id)}
+          </div>
+        </article>
+      `).join("") || `<div class="card pad"><p class="sub">No matching sets uploaded yet.</p></div>`;
+    }
+
+    function renderDrops() {
+      const list = items.filter(i => i.kind === "drop" && matchesQuery(i));
+      document.getElementById("dropsList").innerHTML = list.map(i => `
+        <article class="card">
+          <img class="single-img" src="${i.bannerUrl}" alt="${i.title}" onerror="this.style.display='none'" />
+          <div class="card-body">
+            <div class="meta"><div class="title">${i.title}</div><span class="chip">Drop</span></div>
+            ${reactHtml(i.id)}
+            <button class="btn" onclick='saveImage(${JSON.stringify(i.bannerUrl)}, ${JSON.stringify(i.title)})'>Save Image</button>
+          </div>
+        </article>
+      `).join("") || `<div class="card pad"><p class="sub">No drops uploaded yet. Tap + (PIN 2027).</p></div>`;
+    }
+
+    function renderText(kind, targetId) {
+      const list = items.filter(i => i.kind === kind && matchesQuery(i));
+      document.getElementById(targetId).innerHTML = list.map(i => `
         <div class="card pad">
-          <div class="meta"><span class="chip">${x.title}</span><button class="btn btn-ghost" onclick='copyText(${JSON.stringify(x.text)})'>Copy</button></div>
-          <div class="title">${x.text}</div>
-          ${reactHtml(x.id)}
+          <div class="meta"><span class="chip">${i.title}</span><button class="btn btn-ghost" onclick='copyText(${JSON.stringify(i.text)})'>Copy</button></div>
+          <div class="title">${i.text}</div>
+          ${reactHtml(i.id)}
         </div>
-      `).join("") || `<div class="card pad"><p class="sub">Empty.</p></div>`;
+      `).join("") || `<div class="card pad"><p class="sub">Nothing here yet.</p></div>`;
     }
 
     function renderSymbols() {
-      const list = symbols.filter(s => !query || s.title.toLowerCase().includes(query) || s.text.toLowerCase().includes(query));
+      const list = items.filter(i => i.kind === "symbol" && matchesQuery(i));
       document.getElementById("symbolsList").innerHTML = list.map(s => `
         <button class="sym-card" onclick='copyText(${JSON.stringify(s.text)})'>
           <span class="sym-glyph">${s.text}</span>
           <span class="sub">${s.title}</span>
         </button>
-      `).join("");
+      `).join("") || `<div class="card pad" style="grid-column:1/-1;"><p class="sub">No symbols yet.</p></div>`;
+    }
+
+    function setView(nextView) {
+      if (!VIEW_ORDER.includes(nextView)) return;
+      view = nextView;
+      document.querySelectorAll(".rail-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
     }
 
     function render() {
       renderDrops();
-      renderTextList("profilesList", profiles);
-      renderTextList("biosList", bios);
-      renderTextList("namesList", names);
-      renderTextList("tagsList", tags);
+      renderText("profile", "profilesList");
+      renderText("bio", "biosList");
+      renderText("name", "namesList");
+      renderText("tag", "tagsList");
       renderSymbols();
+      renderText("update", "updatesList");
+      renderMatching();
       document.getElementById("openStudioBtn").classList.toggle("unlocked", unlocked);
-      document.getElementById("modeLabel").textContent = unlocked ? "Studio Unlocked (2027)" : "PIN 2027 • Device-local saves";
+      document.getElementById("modeLabel").textContent = globalEnabled
+        ? (unlocked ? "Public Global • Unlocked" : "Public Global Sync")
+        : (unlocked ? "Local Cache • Unlocked" : "Local Cache (connect Supabase for all users)");
     }
 
-    document.querySelectorAll(".rail-btn").forEach(btn => btn.addEventListener("click", () => {
-      view = btn.dataset.view;
-      document.querySelectorAll(".rail-btn").forEach(b => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + view));
-    }));
+    document.querySelectorAll(".rail-btn").forEach(btn => btn.addEventListener("click", () => setView(btn.dataset.view)));
 
-    document.querySelectorAll(".pill").forEach(btn => btn.addEventListener("click", () => {
-      filter = btn.dataset.filter;
-      document.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
-      renderDrops();
-    }));
+    // Safe horizontal swipe between tabs
+    let touchStartX = 0, touchStartY = 0;
+    const shell = document.getElementById("swipeShell");
+    shell.addEventListener("touchstart", e => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    shell.addEventListener("touchend", e => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        const idx = VIEW_ORDER.indexOf(view);
+        if (dx < 0 && idx < VIEW_ORDER.length - 1) setView(VIEW_ORDER[idx + 1]);
+        if (dx > 0 && idx > 0) setView(VIEW_ORDER[idx - 1]);
+      }
+    }, { passive: true });
 
     document.getElementById("searchInput").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
 
@@ -369,51 +459,65 @@
         unlocked = true; document.getElementById("pinCode").value = "";
         document.getElementById("pinStep").style.display = "none"; document.getElementById("uploadStep").style.display = "flex";
         render(); toast("Unlocked");
-      } else toast("Wrong PIN (use 2027)");
+      } else toast("Wrong PIN");
     });
 
     document.getElementById("lockStudioBtn").addEventListener("click", () => { unlocked = false; modal.classList.remove("open"); render(); toast("Locked"); });
 
     document.getElementById("kindSelect").addEventListener("change", e => {
-      const isDrop = e.target.value === "drop";
-      document.getElementById("typeSelect").style.display = isDrop ? "block" : "none";
-      document.getElementById("mediaBox").style.display = isDrop ? "flex" : "none";
-      document.getElementById("textInput").style.display = isDrop ? "none" : "block";
+      const k = e.target.value;
+      document.getElementById("matchFiles").style.display = k === "matching" ? "flex" : "none";
+      document.getElementById("singleFileBox").style.display = k === "drop" ? "flex" : "none";
+      document.getElementById("textInput").style.display = ["update","profile","bio","name","tag","symbol"].includes(k) ? "block" : "none";
     });
 
-    document.getElementById("publishBtn").addEventListener("click", () => {
-      if (!unlocked) return;
-      const kind = document.getElementById("kindSelect").value;
-      const title = document.getElementById("titleInput").value.trim() || "Cowbo";
-      if (kind === "drop") {
-        const type = document.getElementById("typeSelect").value;
-        const file = document.getElementById("fileInput").files[0];
-        const saveDrop = (url) => {
-          drops.unshift({ id: "d-" + Date.now(), type, title, url });
-          saveAll(); modal.classList.remove("open");
-          document.getElementById("titleInput").value = ""; document.getElementById("urlInput").value = ""; document.getElementById("fileInput").value = "";
-          render(); toast("Published");
-        };
-        if (file) { const r = new FileReader(); r.onload = () => saveDrop(r.result); r.readAsDataURL(file); return; }
-        const url = document.getElementById("urlInput").value.trim();
-        if (!url) return toast("Pick image or URL");
-        saveDrop(url);
-      } else {
-        const text = document.getElementById("textInput").value.trim();
-        if (!text) return toast("Enter text");
-        const entry = { id: kind[0] + "-" + Date.now(), title, text };
-        if (kind === "profile") profiles.unshift(entry);
-        else if (kind === "bio") bios.unshift(entry);
-        else if (kind === "name") names.unshift(entry);
-        else if (kind === "tag") tags.unshift(entry);
-        else symbols.unshift(entry);
-        saveAll(); modal.classList.remove("open");
-        document.getElementById("titleInput").value = ""; document.getElementById("textInput").value = "";
-        render(); toast("Published");
+    document.getElementById("publishBtn").addEventListener("click", async () => {
+      if (!unlocked || publishing) return;
+      const btn = document.getElementById("publishBtn");
+      publishing = true; btn.disabled = true; btn.textContent = "Publishing...";
+
+      try {
+        const kind = document.getElementById("kindSelect").value;
+        const title = document.getElementById("titleInput").value.trim() || "Cobo";
+        const entry = { id: "cobo-" + Date.now(), kind, title, createdAt: Date.now() };
+
+        if (kind === "matching") {
+          const bFile = document.getElementById("matchBannerFile").files[0];
+          const pFile = document.getElementById("matchPfpFile").files[0];
+          if (!bFile || !pFile) { toast("Pick both banner & PFP files"); return; }
+          entry.bannerUrl = await fileToDataUrl(bFile);
+          entry.pfpUrl = await fileToDataUrl(pFile);
+        } else if (kind === "drop") {
+          const sFile = document.getElementById("singleFile").files[0];
+          if (!sFile) { toast("Pick an image file"); return; }
+          entry.bannerUrl = await fileToDataUrl(sFile);
+        } else {
+          const text = document.getElementById("textInput").value.trim();
+          if (!text) { toast("Enter text"); return; }
+          entry.text = text;
+        }
+
+        const ok = await pushRemoteItem(entry);
+        items.unshift(entry);
+        saveLocal();
+
+        document.getElementById("titleInput").value = "";
+        document.getElementById("matchBannerFile").value = "";
+        document.getElementById("matchPfpFile").value = "";
+        document.getElementById("singleFile").value = "";
+        document.getElementById("textInput").value = "";
+        modal.classList.remove("open");
+        render();
+        toast(ok ? "Published" : "Saved locally");
+      } catch {
+        toast("Upload error");
+      } finally {
+        publishing = false; btn.disabled = false; btn.textContent = "Publish";
       }
     });
 
     render();
+    fetchRemoteItems();
   </script>
 </body>
 </html>
