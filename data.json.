@@ -1,0 +1,12 @@
+{
+  "discordInvite": "https://discord.gg/c6NabMM4w",
+  "items": [
+    {
+      "id": "welcome-1",
+      "kind": "update",
+      "title": "Launch",
+      "text": "First public update.",
+      "createdAt": "2027-01-01T17:30:00.000Z"
+    }
+  ]
+}
