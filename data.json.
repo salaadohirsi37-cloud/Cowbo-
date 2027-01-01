@@ -1,12 +1,166 @@
-{
-  "discordInvite": "https://discord.gg/c6NabMM4w",
-  "items": [
-    {
-      "id": "welcome-1",
-      "kind": "update",
-      "title": "Launch",
-      "text": "First public update.",
-      "createdAt": "2027-01-01T17:30:00.000Z"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121110" />
+  <title>Cobo</title>
+  <style>
+    :root { --bg:#121110; --surface:#1b1917; --surface-2:#24211e; --line:rgba(245,240,232,.14); --ink:#f5f0e8; --muted:rgba(245,240,232,.65); --accent:#e87a4d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,sans-serif; padding:16px; }
+    .app { max-width:740px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+    .top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:10px; }
+    .brand { font-family:Georgia,serif; font-size:28px; }
+    .nav { display:flex; gap:8px; overflow-x:auto; }
+    .pill { padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted); font-weight:600; cursor:pointer; }
+    .pill.active { background:var(--ink); color:var(--bg); }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    .pad { padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .banner { width:100%; aspect-ratio:16/7; object-fit:cover; display:block; background:var(--surface-2); }
+    .pfp { width:68px; height:68px; border-radius:16px; object-fit:cover; border:3px solid var(--surface); margin:-30px 0 6px 14px; background:var(--surface-2); }
+    .title { font-size:15px; font-weight:700; }
+    .sub { font-size:13px; color:var(--muted); }
+    .btn { display:inline-block; padding:9px 13px; border-radius:10px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:700; font-size:13px; border:none; cursor:pointer; }
+    .view { display:none; flex-direction:column; gap:10px; }
+    .view.active { display:flex; }
+    input, select, textarea { width:100%; padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink); font-size:14px; }
+    .box { display:none; flex-direction:column; gap:8px; }
+    .box.open { display:flex; }
+    pre { white-space:pre-wrap; word-break:break-all; background:var(--surface-2); padding:10px; border-radius:10px; font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div>
+        <div class="brand">Cobo</div>
+        <div class="sub" id="status">Loading data.json...</div>
+      </div>
+      <button class="btn" id="studioBtn">+ Studio</button>
+    </div>
+
+    <div class="nav" id="nav">
+      <button class="pill active" data-v="updates">Updates</button>
+      <button class="pill" data-v="matching">Match</button>
+      <button class="pill" data-v="drops">Drops</button>
+      <button class="pill" data-v="discord">Discord</button>
+    </div>
+
+    <section class="view active" id="v-updates"></section>
+    <section class="view" id="v-matching"></section>
+    <section class="view" id="v-drops"></section>
+    <section class="view" id="v-discord">
+      <div class="card pad">
+        <div class="title">Cobo Discord</div>
+        <div class="sub" id="discordText"></div>
+        <div><a class="btn" id="discordLink" target="_blank" rel="noopener noreferrer">Join Discord</a></div>
+      </div>
+    </section>
+
+    <div class="card pad box" id="pinBox">
+      <div class="title">Unlock Studio</div>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN (2027)" />
+      <button class="btn" id="unlockBtn">Unlock</button>
+    </div>
+
+    <div class="card pad box" id="editorBox">
+      <div class="title">Add Post to data.json</div>
+      <input id="discordEdit" placeholder="Discord invite URL" />
+      <select id="kind">
+        <option value="update">Update</option>
+        <option value="drop">Drop (image filename)</option>
+        <option value="matching">Match (banner + pfp filename)</option>
+      </select>
+      <input id="title" placeholder="Title" />
+      <input id="text" placeholder="Update text" />
+      <input id="bannerUrl" placeholder="Banner filename e.g. banner1.jpg" />
+      <input id="pfpUrl" placeholder="PFP filename e.g. pfp1.jpg" />
+      <button class="btn" id="addBtn">Add & Generate JSON</button>
+      <pre id="jsonOut"></pre>
+      <button class="btn" id="copyBtn">Copy JSON</button>
+    </div>
+  </div>
+
+  <script>
+    const PIN = "2027";
+    let state = { discordInvite: "https://discord.gg/c6NabMM4w", items: [] };
+    let unlocked = false;
+
+    async function loadData() {
+      try {
+        const r = await fetch("./data.json?t=" + Date.now());
+        if (!r.ok) throw new Error();
+        state = await r.json();
+        document.getElementById("status").textContent = "Synced from data.json";
+      } catch {
+        document.getElementById("status").textContent = "Create data.json in repo first";
+      }
+      render();
     }
-  ]
-}
+
+    function render() {
+      document.getElementById("discordText").textContent = state.discordInvite || "";
+      document.getElementById("discordLink").href = state.discordInvite || "#";
+      document.getElementById("discordEdit").value = state.discordInvite || "";
+
+      const updates = (state.items || []).filter(i => i.kind === "update");
+      document.getElementById("v-updates").innerHTML = updates.map(i =>
+        `<div class="card pad"><div class="title">${i.title || "Update"}</div><div class="sub">${i.text || ""}</div></div>`
+      ).join("") || `<div class="card pad"><div class="sub">No updates yet.</div></div>`;
+
+      const matching = (state.items || []).filter(i => i.kind === "matching");
+      document.getElementById("v-matching").innerHTML = matching.map(i =>
+        `<div class="card"><img class="banner" src="${i.bannerUrl || ""}" /><img class="pfp" src="${i.pfpUrl || ""}" /><div class="pad"><div class="title">${i.title || "Match"}</div></div></div>`
+      ).join("") || `<div class="card pad"><div class="sub">No matching sets yet.</div></div>`;
+
+      const drops = (state.items || []).filter(i => i.kind === "drop");
+      document.getElementById("v-drops").innerHTML = drops.map(i =>
+        `<div class="card"><img class="banner" src="${i.bannerUrl || ""}" /><div class="pad"><div class="title">${i.title || "Drop"}</div></div></div>`
+      ).join("") || `<div class="card pad"><div class="sub">No drops yet.</div></div>`;
+
+      document.getElementById("jsonOut").textContent = JSON.stringify(state, null, 2);
+    }
+
+    document.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("v-" + b.dataset.v).classList.add("active");
+    }));
+
+    document.getElementById("studioBtn").addEventListener("click", () => {
+      document.getElementById("pinBox").classList.toggle("open", !unlocked);
+      document.getElementById("editorBox").classList.toggle("open", unlocked);
+    });
+
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      if (document.getElementById("pinInput").value.trim() === PIN) {
+        unlocked = true;
+        document.getElementById("pinBox").classList.remove("open");
+        document.getElementById("editorBox").classList.add("open");
+      }
+    });
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+      state.discordInvite = document.getElementById("discordEdit").value.trim() || state.discordInvite;
+      state.items.unshift({
+        id: "item-" + Date.now(),
+        kind: document.getElementById("kind").value,
+        title: document.getElementById("title").value.trim() || "Cobo",
+        text: document.getElementById("text").value.trim(),
+        bannerUrl: document.getElementById("bannerUrl").value.trim(),
+        pfpUrl: document.getElementById("pfpUrl").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      render();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("jsonOut").textContent);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
